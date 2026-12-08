@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: backend-spring
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  datasource:
+    # URL kết nối tới Supabase Pooler (chú ý sslmode=require)
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}?sslmode=require}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 30000
+      pool-name: HueDiMoHikariCP
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none # Không tự ý thay đổi cấu trúc bảng sẵn có trên Supabase
+    show-sql: true # In câu lệnh SQL ra terminal để dễ học và debug
+    properties:
+      hibernate:
+        format_sql: true # Định dạng SQL đẹp mắt trên console
+
+# Cấu hình JWT (dùng chung secret key với Express để tương thích token)
+jwt:
+  access-secret: ${JWT_SECRET}
+  access-expiration: 86400000 # 1 ngày (ms)
+  refresh-secret: ${JWT_REFRESH_SECRET}
+  refresh-expiration: 2592000000 # 30 ngày (ms)
+
+# Cấu hình AI Itinerary (Đồng bộ từ Express sang Spring Boot)
+ai:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-1.5-flash}
+    base-url: https://generativelanguage.googleapis.com/v1beta/models
+  opencode:
+    zen-api-key: ${OPENCODE_ZEN_API_KEY:}
+    url: https://opencode.ai/zen/v1/chat/completions
+    model: big-pickle
+
+# Alias ngắn gọn cho Gemini
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-1.5-flash}
+
+# Cấu hình Supabase (Storage & Client API)
+supabase:
+  url: ${SUPABASE_URL:}
+  anon-key: ${SUPABASE_ANON_KEY:}
+  service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}

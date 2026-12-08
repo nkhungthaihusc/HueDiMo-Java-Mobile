@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "mobile",
+      "request": "launch",
+      "type": "dart"
+    },
+    {
+      "name": "mobile (USB device - Spring 8080)",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define=API_BASE_URL=http://127.0.0.1:8080"]
+    },
+    {
+      "name": "mobile (profile mode)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "mobile (release mode)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release"
+    },
+    {
+      "name": "xcross: iOS device",
+      "type": "dart",
+      "request": "launch",
+      "debuggerType": "flutter",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "XCROSS": "true"
+      },
+      "args": []
+    }
+  ]
+}
