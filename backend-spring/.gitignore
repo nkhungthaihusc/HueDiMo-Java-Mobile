@@ -1,5 +1,12 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Maven output and logs
 HELP.md
 target/
+*.log
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
